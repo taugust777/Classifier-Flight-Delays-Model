@@ -95,10 +95,10 @@ For iteration 3, we will work to improve the predictive nature of the model itse
 
 Compared to iteration 2, there is noticeable improvement in the false alarm rate (that is, the model predicting a delay when there is no delay).  This false alarm rate drops from 75 percent to 69 percent, which is a noticeable improvement.  In addition, the model also improved in accurately predicting no-delay events when no delay occurs.  Looking at the ROC curve, the AUC value improved to 0.70 (up from 0.66 in iterations 1 and 2).  Looking at the statistics from iteration 3:
 
--	Precision: 29.20%
--	Recall: 61.18%
--	F1: 39.54%
+-	Precision: 30.04%
+-	Recall: 62.78%
+-	F1: 40.%
   
-There is noticeable improvement in the precision score (it jumped from about 24 percent to 29 percent).  This is evidenced by the confusion matrix showing improvement in the false alarm rate.  The precision rate stayed consistent (about 60 percent).  This indicates that not much changed in the model behavior in terms of its prediction when the delay actually happened.  This better precision score improved the F1 score noticeably (almost 40 percent).  Iteration 4 will hope to address further improving this precision score, while also attempting to improve the predictive nature of the model when a delay is actually occurring.
+There is noticeable improvement in the precision score (it jumped from about 24 percent to 29 percent).  This is evidenced by the confusion matrix showing improvement in the false alarm rate.  The precision rate stayed consistent (about 60 percent).  This indicates that not much changed in the model's behavior in terms of its prediction when the delay actually happened.  This better precision score improved the F1 score noticeably (almost 40 percent).  Iteration 4 will hope to address further improving this precision score, while also attempting to improve the predictive nature of the model when a delay is actually occurring.
 
 
