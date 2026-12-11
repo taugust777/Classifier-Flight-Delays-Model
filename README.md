@@ -46,7 +46,15 @@ For this model, flight delays will be examined.  This will require the use of a 
 
 The target variable we are interested in is DEP_DEL15, which is a binary variable that states yes or no as to whether or not there was a flight delay of at least 15 minutes.  This DEP_DEL15 variable will be our “y.” Furthermore, we will drop the non-numeric feature variables (the “x” variables).  The four that we drop are CARRIER_NAME, PREVIOUS_AIRPORT, DEPARTING_AIRPORT, and DEP_TIME_BLK.  Upon performing the EDA, we have the following distribution for the DEP_DEL15 variable.  It is a binary variable, which means that a zero corresponds to no delay and a 1 corresponds to a delay:
 
+![Distribution of flight delays](/Figures/EDA_Distributions.png)
 
+Examining the number of instances for a delay or no delay, it is found that 81 percent of the time there is no delay, while 19 percent of the time there is a delay.  Careful consideration will need to be taken when training the model, as we need to make sure that the model won’t just keep defaulting to no delay because the distribution is so heavily weighted towards no delay.  Correlations for each variable in relation to the DEL_DEP15 variable (the target) are shown below:
+
+![Correlations of varibales in the flight dataset](/Figures/EDA_Correlations.png)
+
+From this, we see that the segment number has the greatest correlation, followed by the precipitation, wind speed, and snow variables.  The historical variables also show higher correlations.  Variables that show negative correlations include the month and the ground service variable. 
+
+## Scoring the Model
 
 
 
