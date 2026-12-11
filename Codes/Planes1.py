@@ -8,8 +8,8 @@
 
 #The data is split into train and test data already, so let's load both in
 
-train_data = pd.read_csv("/share/ESCI446/Project_Datasets/Flight_Delays/train.csv", delimiter = ",")
-test_data = pd.read_csv("/share/ESCI446/Project_Datasets/Flight_Delays/test.csv", delimiter = ",")
+train_data = pd.read_csv("Your_File_Path_For_Train_Data", delimiter = ",")
+test_data = pd.read_csv("Your_File_Path_For_Test_Data", delimiter = ",")
 
 
 #__________________________________________________________________________________________________________________
