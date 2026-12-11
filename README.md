@@ -56,6 +56,20 @@ From this, we see that the segment number has the greatest correlation, followed
 
 ## Scoring the Model
 
+The model will be scored on the following four metrics:
+1. ROC-AUC score (shows the true positive rate (y-axis) vs. the false positive rate (x-axis))
+2. Precision score (out of every flight the model predicted as a delay, what percentage were delayed)
+3. Recall score (out of all the flights that were delayed, what percentage did the model catch​)
+4. F1 score (combined measure of the recall and precision score​)
+
+A higher precision rate means fewer false alarms, while a lower precision score means a higher false alarm rate (flags on-time flights as delayed).  A higher recall score means the model is catching a higher share of real delays, while a lower recall score means the model fails to catch more missed delays.  A lower F1 score means poor balance between the precision and recall (either too many false alarms or too many missed delays), while a higher F1 score means there is a strong overall balance between the two​.  A lower AUC-ROC score means the model struggles to tell delayed and on-time flights apart, while a higher AUC-ROC score means cleaner separation across the two decision thresholds.  The goal here is to maximize the F1 score and AUC-ROC score by balancing precision and recall so that the model reliably separates delayed flights from on-time flights.
+
+![Scoring metrics](/Figures/Scoring.png)
+
+## Iteration 1
+
+
+
 
 
 
