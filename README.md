@@ -68,8 +68,24 @@ A higher precision rate means fewer false alarms, while a lower precision score 
 
 ## Iteration 1
 
+The first model iteration that will be run is a decision tree model where hyperparameters are manually selected (in this case, the tree's max depth is chosen to be 4).  We will also not provide it with any information about the underlying characteristics of the dataset.  
 
+![Iteration 1](/Figures/Iteration1.png)
 
+Results for iteration 1 show that the model essentially picks no delay every time.  The model realizes that if it picks no delay every time, it will actually perform pretty well due to the fact that the original dataset is skewed towards having more no-delay cases than delay cases.  The confusion matrix shows that the model predicts no delay nearly 100 percent of the time.  Since the dataset contains cases where no delay occurs 81 percent of the time, the model realizes it can perform well as long as it guesses no delay every time.  However, for the cases where there is a delay, it misses 19 percent of the time.  Since the goal is to develop a model that predicts flight delays as accurately as possible, this is not ideal.  
 
+## Iteration 2
+
+For iteration 2, the same manually selected hyperparameter will be assumed; that is, the tree max depth is still 4.  Only now, since iteration 1 just assumed no delay practically every time, we will tell the model to weigh the binary classifications evenly by applying: class_weight = “balanced.”  This will essentially punish the model every time it misses a delay, giving it some incentive to predict a delay.  
+
+![Iteration 2](/Figures/Iteration2.png)
+
+There is a noticeable difference in the iteration 2 confusion matrix.  The model is now attempting to assign delays.  The model predicts no delay about 54 percent of the time, while the other 46 percent of the time it is predicting a delay.  The model is correctly predicting no delay when there is no delay roughly 47 percent of the time.  Furthermore, it is accurately predicting a delay when a delay occurs about 11 percent of the time.  It is greatly overpredicting a delay, however.  It predicts a delay 34 percent of the time when no delay occurs.  This will be a main area of improvement in the future iterations.  The ROC curve AUC value remains at 0.62, which is expected as we did not add any new predictive information in this iteration, we just simply told the model to stop predicting no delay all the time.  Looking at the statistics:
+-	Precision: 24.80%
+-	Recall: 59.94%
+-	F1: 35.08%
+This is noticeably better than the model iteration1 results.  The precision score of 24.80% indicates that out of all the flights the model predicted as delayed, only 24.80% were actually delayed.  This means the model's false alarm error was about 75 percent.  This is not ideal and will need to be brought down in future iterations.  The recall value of 59.94% indicates that out of all of the flights actually delayed, the model caught 59.94% of those.  This is not inherently bad and is a major improvement from iteration 1.  Finally, the F1 score is a measure of the false alarms and missed real delays.  It combines the precision and recall values together.  Since the precision value was small, this pulls the F1 score down to 35.08%.  Ideally, we want this score to be higher (at least 50%).  To do this, we need to cut the false alarm rate, which would improve the precision value (as long as our recall stays consistent).
+
+## Iteration 3
 
 
