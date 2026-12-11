@@ -2,7 +2,9 @@
 
 #This dataset will use a classification technique
 
-#Gotta load in the data first
+#Make sure to load the required packages from the script: "Packages.py"
+
+#Gotta load the data first
 
 #The data is split into train and test data already, so let's load both in
 
