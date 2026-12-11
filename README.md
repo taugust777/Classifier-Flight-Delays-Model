@@ -1,2 +1,53 @@
-# Classifier-Flight-Delays-Model
-In this repository a decision tree classifier model is trained in order to better predict flight delays.  Six iterations of the model are run where feature analysis, Grid Search, and random forest are implemented to improve model performance
+## Overview
+
+The code in this repository is for training a decision tree classifier model to predict flight delays.  The scripts are organized based on each iteration run.  The analysis will be organized in the following manner:
+-	First, look at the variables and run EDA
+-	Train the model: Decision tree family (with six iterations)
+1. Iteration 1: manual selection of hyperparameters (Planes1.py)
+2. Iteration 2: use class weight = balanced (Planes2.py)
+3. Iteration 3: use Grid Search to identify the best hyperparameters for the decision tree (Planes3.py)
+4. Iteration 4: shift the class weight parameter to account for the skewed delay vs. no-delay attributes (Planes4.py)
+5. Iteration 5: apply the random forest with 100 trees (Planes5.py)
+6. Iteration 6: perform Grid Search to identify the best hyperparameters for the random forest (Planes6.py)
+
+## Variables and EDA
+
+For this model, flight delays will be examined.  This will require the use of a classification model.  The variables in this dataset are:
+1.	MONTH
+2.	DAY_OF_WEEK
+3.	DEPARTING_AIRPORT (where the plane is leaving)
+4.	PREVIOUS_AIRPORT (airport coming from)
+5.	CARRIER_NAME (name of the airline carrier)
+6.	DEP_DEL15 (binary yes/no variable as to whether there was at least a 15-minute delay)
+7.	DEP_TIMR_BLK (the distance group to be flown by the departing aircraft)
+8.	DISTANCE_GROUP (the distance group to be flown by the departing aircraft)
+9.	SEGMENT_NUMBER (The segment that this tail number is on for the day)
+10.	CONCURRENT_FLIGHTS (Concurrent flights leaving from the airport in the same departure block)
+11.	NUMBER_OF_SEATS (Number of seats on the aircraft)
+12.	AIRPORT_FLIGHTS_MONTH (Avg Airport Flights per Month)
+13.	AIRLINE_FLIGHTS_MONTH (Avg Airline Flights per Month)
+14.	AIRLINE_AIRPORT_FLIGHTS_MONTH (Avg Flights per month for Airline AND Airport)
+15.	AVG_MONTHLY_PASS_AIRPORT (Avg Passengers for the departing airport for the month)
+16.	AVG_MONTHLY_PASS_AIRLINE (Avg Passengers for airline for month)
+17.	FLT_ATTENDANTS_PER_PASS (Flight attendants per passenger for airline)
+18.	GROUND_SERV_PER_PASS (Ground service employees (service desk) per passenger for airline)
+19.	PLANE_AGE (Age of departing aircraft)
+20.	LATITUDE (latitude of departing airport)
+21.	LONGITUDE (longitude of departing airport)
+22.	PRCP (Inches of precipitation for day)
+23.	SNOW (Inches of snowfall for day)
+24.	SNWD (Inches of snow on ground for day)
+25.	TMAX (Max temperature for day)
+26.	AWND (Max wind speed for day)
+27.	CARRIER_HISTORICAL (Mean carrier delay by month)
+28.	DEP_AIRPORT_HIST (Mean departing airport delay by month)
+29.	DAY_HISTORICAL (Mean day of week delay by month)
+30.	DEP_BLOCK_HIST (Mean departure block delay by month)
+
+The target variable we are interested in is DEP_DEL15, which is a binary variable that states yes or no as to whether or not there was a flight delay of at least 15 minutes.  This DEP_DEL15 variable will be our “y.” Furthermore, we will drop the non-numeric feature variables (the “x” variables).  The four that we drop are CARRIER_NAME, PREVIOUS_AIRPORT, DEPARTING_AIRPORT, and DEP_TIME_BLK.  Upon performing the EDA, we have the following distribution for the DEP_DEL15 variable.  It is a binary variable, which means that a zero corresponds to no delay and a 1 corresponds to a delay:
+
+
+
+
+
+
