@@ -97,8 +97,42 @@ Compared to iteration 2, there is noticeable improvement in the false alarm rate
 
 -	Precision: 30.04%
 -	Recall: 62.78%
--	F1: 40.%
+-	F1: 40.64%
   
-There is noticeable improvement in the precision score (it jumped from about 24 percent to 29 percent).  This is evidenced by the confusion matrix showing improvement in the false alarm rate.  The precision rate stayed consistent (about 60 percent).  This indicates that not much changed in the model's behavior in terms of its prediction when the delay actually happened.  This better precision score improved the F1 score noticeably (almost 40 percent).  Iteration 4 will hope to address further improving this precision score, while also attempting to improve the predictive nature of the model when a delay is actually occurring.
+There is noticeable improvement in the precision score (it jumped from about 24 percent to 30 percent).  This is evidenced by the confusion matrix showing improvement in the false alarm rate.  The precision rate stayed consistent (about 60 percent).  This indicates that not much changed in the model's behavior in terms of its prediction when the delay actually happened.  This better precision score improved the F1 score noticeably (40 percent).  Iteration 4 will hope to address further improving this precision score, while also attempting to improve the predictive nature of the model when a delay is actually occurring.
+
+## Iteration 4
+
+In iteration 4, further improvement of the model is sought through adjusting the class weight parameter.  Previously, this would weight the balance 50-50 and then penalize the model should it miss a delay.  Since the data is skewed drastically towards no-delay, we try to shift this class weight parameter (to approximately 47-53).  This, in a sense, dials back the penalty the model receives when missing a delay, which could then serve to improve both precision and recall scores.  Results are shown below:
+
+![Iteration 4](/Figures/Iteration4.png)
+
+Results here do not appear to have a significant impact on the performance of the model.  The ROC-AUC score remained at 0.70.  In addition, minimal improvement in the precision, recall, and F1 score was seen.  It appears that this class weight offers minimal improvement in model performance.  The next step is to incorporate a random forest and combine many decision trees in an attempt to improve the model.
+
+## Iteration 5
+
+In iteration 5, we will now incorporate the random forest.  100 individual decision trees will be utilized while also keeping the hyperparameters and class weight shift at 47–53. Results are shown below:
+
+![Iteration 5](/Figures/Iteration5.png)
+
+Results here are noticeably improved, as the ROC-AUC score exceeds 0.70 (0.72).  Furthermore, the precision score improves to 33.46%, further improving the false alarm rate.  Also, the recall score slightly drops, meaning that the model is identifying approximately 58% of all delays; however, the F1 score jumps to 42.44%, meaning better balance between the precision and recall scores is seen when incorporating the random forest.
+
+## Iteration 6
+
+Finally, in iteration 6, we will build on the random forest and perform a Grid Search on the random forest.  In iteration 5, the previous best hyperparameters from iteration 3 were used; however, the single decision tree hyperparameters may not be representative of the random forest hyperparameters.  Upon performing the Grid Search, we see that the best hyperparameters for the random forest end up being a tree max depth of 24 and the minimum samples per leaf of 25 (much different than the single decision tree).
+
+![Iteration 6](/Figures/Iteration6.png)
+
+Once again, the precision score increases (the false alarm rate drops to about 65 percent, much improved from iteration 1).  Furthermore, the ROC-AUC score jumps to 0.74, while the F1 score reaches about 44%.  This demonstrates that the hyperparameters used in a single decision tree are not representative of the random forest.
+
+## Further Improvements
+
+Some further improvements that could be made to improve the model include:
+1. Pearson correlations were used to compute DEP_DEL15 correlations.  This may not be the best method.  Consider employing a different method to identify additional features in the variables
+2. Consider different methods of feature engineering
+3. For application purposes, test the model on data it has never seen before to examine how it performs
+
+
+
 
 
