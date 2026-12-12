@@ -52,7 +52,7 @@ Examining the number of instances for a delay or no delay, it is found that 81 p
 
 ![Correlations of varibales in the flight dataset](/Figures/EDA_Correlations.png)
 
-From this, we see that the segment number has the greatest correlation, followed by the precipitation, wind speed, and snow variables.  The historical variables also show higher correlations.  Variables that show negative correlations include the month and the ground service variable. 
+From this, we see that the segment number has the greatest correlation among non-historical variables, followed by the precipitation, wind speed, and snow variables.  The historical variables also show higher correlations.  Variables that show negative correlations include the month and the ground service variable. 
 
 ## Scoring the Model
 
