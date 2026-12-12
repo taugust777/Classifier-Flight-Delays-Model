@@ -132,7 +132,9 @@ Some further improvements that could be made to improve the model include:
 2. Consider different methods of feature engineering
 3. For application purposes, test the model on data it has never seen before to examine how it performs
 
+## Acknowledgements
 
+Coding framework courtesy of Dr. Greg Blumberg (Millersville University - ESSC446)
 
 
 
